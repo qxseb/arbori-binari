@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arbori Binari | Info XII</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="prompt">$</span> arbori_binari.cpp</h1>
+            <p class="subtitle">// Structuri de date - Clasa a XII-a</p>
+        </header>
+
+        <nav>
+            <a href="#def">Definiție</a>
+            <a href="#tipuri">Tipuri</a>
+            <a href="#parcurgeri">Parcurgeri</a>
+            <a href="#cod">Cod</a>
+            <a href="#viz">Vizualizare</a>
+        </nav>
+
+        <main>
+            <!-- Definiție -->
+            <section id="def">
+                <h2>// Definiție</h2>
+                <div class="box">
+                    <p><strong>Arbore binar</strong> = arbore cu rădăcină în care fiecare nod are <strong>cel mult 2 descendenți</strong>: stâng și drept.</p>
+                    <pre><code>struct nod {
+    int info;
+    nod *st, *dr;
+};</code></pre>
+                    <ul class="compact-list">
+                        <li><strong>Rădăcină</strong> - nodul de vârf</li>
+                        <li><strong>Frunze</strong> - noduri fără descendenți</li>
+                        <li><strong>Înălțime</strong> - numărul de niveluri</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Tipuri -->
+            <section id="tipuri">
+                <h2>// Tipuri speciale</h2>
+                <div class="grid">
+                    <div class="box">
+                        <h3>Arbore Binar Strict</h3>
+                        <p>Fiecare nod (exceptând frunzele) are exact 2 descendenți.</p>
+                        <code class="inline">n = 2k - 1</code> (k = nr. frunze)
+                    </div>
+                    <div class="box">
+                        <h3>Arbore Binar Plin</h3>
+                        <p>Fiecare nivel k conține exact 2<sup>k</sup> noduri.</p>
+                        <code class="inline">n = 2<sup>h+1</sup> - 1</code>
+                    </div>
+                    <div class="box">
+                        <h3>Arbore Binar Complet</h3>
+                        <p>Toate nivelurile pline, ultimul umplut de la stânga.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Parcurgeri -->
+            <section id="parcurgeri">
+                <h2>// Metode de parcurgere</h2>
+                <div class="grid">
+                    <div class="box method">
+                        <h3>Inordine (SRD)</h3>
+                        <p class="order">Stânga → Rădăcină → Dreapta</p>
+                        <pre><code>void Inordine(int x) {
+    if (x != 0) {
+        Inordine(st[x]);
+        cout << x << " ";
+        Inordine(dr[x]);
+    }
+}</code></pre>
+                    </div>
+                    <div class="box method">
+                        <h3>Preordine (RSD)</h3>
+                        <p class="order">Rădăcină → Stânga → Dreapta</p>
+                        <pre><code>void Preordine(int x) {
+    if (x != 0) {
+        cout << x << " ";
+        Preordine(st[x]);
+        Preordine(dr[x]);
+    }
+}</code></pre>
+                    </div>
+                    <div class="box method">
+                        <h3>Postordine (SDR)</h3>
+                        <p class="order">Stânga → Dreapta → Rădăcină</p>
+                        <pre><code>void Postordine(int x) {
+    if (x != 0) {
+        Postordine(st[x]);
+        Postordine(dr[x]);
+        cout << x << " ";
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cod -->
+            <section id="cod">
+                <h2>// Exemple de cod</h2>
+                
+                <div class="box">
+                    <h3>Reprezentare cu tablouri</h3>
+                    <pre><code>int st[101], dr[101];  // st = stânga, dr = dreapta
+int n;  // număr de noduri
+
+// st[k] = descendentul stâng al lui k (sau 0)
+// dr[k] = descendentul drept al lui k (sau 0)</code></pre>
+                </div>
+
+                <div class="box">
+                    <h3>Găsirea rădăcinii</h3>
+                    <pre><code>int Radacina() {
+    int v[101] = {0};
+    
+    for (int i = 1; i <= n; i++) {
+        if (st[i] != 0) v[st[i]] = 1;
+        if (dr[i] != 0) v[dr[i]] = 1;
+    }
+    
+    for (int i = 1; i <= n; i++)
+        if (v[i] == 0) return i;
+    
+    return 0;
+}</code></pre>
+                </div>
+
+                <div class="box">
+                    <h3>Numărarea nodurilor</h3>
+                    <pre><code>int NumaraNoduri(int x) {
+    if (x == 0) return 0;
+    return 1 + NumaraNoduri(st[x]) + NumaraNoduri(dr[x]);
+}</code></pre>
+                </div>
+
+                <div class="box">
+                    <h3>Numărarea frunzelor</h3>
+                    <pre><code>int NumaraFrunze(int x) {
+    if (x == 0) return 0;
+    if (st[x] == 0 && dr[x] == 0) return 1;
+    return NumaraFrunze(st[x]) + NumaraFrunze(dr[x]);
+}</code></pre>
+                </div>
+
+                <div class="box">
+                    <h3>Înălțimea arborelui</h3>
+                    <pre><code>int Inaltime(int x) {
+    if (x == 0) return 0;
+    return 1 + max(Inaltime(st[x]), Inaltime(dr[x]));
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- Vizualizare -->
+            <section id="viz">
+                <h2>// Vizualizare interactivă</h2>
+                <div class="box">
+                    <div class="controls">
+                        <input type="number" id="nodeValue" placeholder="Valoare nod">
+                        <button onclick="insertNode()">Insert</button>
+                        <button onclick="clearTree()">Clear</button>
+                    </div>
+                    <div class="controls">
+                        <button onclick="traverseInorder()">Inordine</button>
+                        <button onclick="traversePreorder()">Preordine</button>
+                        <button onclick="traversePostorder()">Postordine</button>
+                    </div>
+                    <div id="output" class="output">// Output aici...</div>
+                    <canvas id="treeCanvas"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 | Informatică clasa a XII-a | Arbori Binari</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
